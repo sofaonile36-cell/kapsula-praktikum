@@ -456,15 +456,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       margin-top: 1.5rem;
       flex-wrap: wrap;
     }
     .btn-submit {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.75rem 1.4rem;
+      justify-content: center;
+      padding: 0.75rem 1.35rem;
       border-radius: 12px;
       border: none;
       font-size: 0.92rem;
@@ -483,13 +483,8 @@
       transform: translateY(-1px);
     }
     @media (max-width: 640px) {
-      .nav-buttons {
-        flex-direction: column;
-      }
-      .btn-submit, .btn {
-        width: 100%;
-        justify-content: center;
-      }
+      .nav-buttons { flex-direction: column; }
+      .btn-submit, .btn { width: 100%; justify-content: center; }
     }
 
     footer {
@@ -668,9 +663,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('intro')">← О курсе</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/KBn7eU8NiQAwnFnG7" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m2')">Модуль 2 →</button>
+        <button class="btn btn-secondary" onclick="showModule('intro')">← О курсе</button>
+        <a class="btn-submit" href="https://forms.gle/KBn7eU8NiQAwnFnG7" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m2')">Модуль 2 →</button>
       </div>
     </section>
 
@@ -689,12 +684,7 @@
           <li>Модные и социокультурные тенденции;</li>
           <li>Цветовые и фактурные предпочтения.</li>
         </ul>
-        <p><strong>Работа с нейросетями:</strong> используйте ИИ для быстрого сбора идей и генерации ассоциаций. Обязательно проверяйте достоверность информации.
-        <div class="example-img">
-          <img src="module-research.jpg" alt="Исследование и тренды">
-        </div>
-        <p class="example-caption">Пример визуального исследования темы</p>
-</p>
+        <p><strong>Работа с нейросетями:</strong> используйте ИИ для быстрого сбора идей и генерации ассоциаций. Обязательно проверяйте достоверность информации.</p>
       </div>
 
       <div class="card">
@@ -734,9 +724,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m1')">← Модуль 1</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/NTyYK5p7EcHMmf1J7" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m3')">Модуль 3 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m1')">← Модуль 1</button>
+        <a class="btn-submit" href="https://forms.gle/NTyYK5p7EcHMmf1J7" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m3')">Модуль 3 →</button>
       </div>
     </section>
 
@@ -755,12 +745,7 @@
           <li>цели и задачи проекта;</li>
           <li>текстовое описание.</li>
         </ul>
-        <p>Хорошая концепция отвечает на вопросы: о чём эта коллекция? какое чувство она должна вызывать? чем она отличается?
-        <div class="example-img">
-          <img src="module-concept.jpg" alt="Концепция коллекции">
-        </div>
-        <p class="example-caption">Визуальное выражение концепции</p>
-</p>
+        <p>Хорошая концепция отвечает на вопросы: о чём эта коллекция? какое чувство она должна вызывать? чем она отличается?</p>
       </div>
 
       <div class="card">
@@ -799,9 +784,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m2')">← Модуль 2</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/4sYh73UwgUbDAhwbA" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m4')">Модуль 4 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m2')">← Модуль 2</button>
+        <a class="btn-submit" href="https://forms.gle/4sYh73UwgUbDAhwbA" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m4')">Модуль 4 →</button>
       </div>
     </section>
 
@@ -864,9 +849,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m3')">← Модуль 3</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/Gf85G6jWaxqAAYXZ6" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m5')">Модуль 5 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m3')">← Модуль 3</button>
+        <a class="btn-submit" href="https://forms.gle/Gf85G6jWaxqAAYXZ6" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m5')">Модуль 5 →</button>
       </div>
     </section>
 
@@ -921,9 +906,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m4')">← Модуль 4</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/HMZCESdpqwz3GHtd7" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m6')">Модуль 6 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m4')">← Модуль 4</button>
+        <a class="btn-submit" href="https://forms.gle/HMZCESdpqwz3GHtd7" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m6')">Модуль 6 →</button>
       </div>
     </section>
 
@@ -936,12 +921,7 @@
         <h3>Теория</h3>
         <p>Форэскиз — быстрый эскиз, который фиксирует идею модели. На этом этапе важно количество и вариативность.</p>
         <p><strong>Задачи этапа:</strong> найти много интересных решений в единой стилистике, проверить силуэты на моделях, отобрать модели для капсулы.</p>
-        <p>Нейросети полезны для генерации альтернатив, но каждый вариант нужно критически оценить и доработать вручную.
-        <div class="example-img">
-          <img src="module-foresketches.jpg" alt="Форэскизы">
-        </div>
-        <p class="example-caption">Пример серии форэскизов</p>
-</p>
+        <p>Нейросети полезны для генерации альтернатив, но каждый вариант нужно критически оценить и доработать вручную.</p>
       </div>
 
       <div class="card">
@@ -978,9 +958,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m5')">← Модуль 5</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/PWih8np5YaPE5kBe8" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m7')">Модуль 7 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m5')">← Модуль 5</button>
+        <a class="btn-submit" href="https://forms.gle/PWih8np5YaPE5kBe8" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m7')">Модуль 7 →</button>
       </div>
     </section>
 
@@ -993,12 +973,7 @@
         <h3>Теория</h3>
         <p>Цвет и материалы напрямую влияют на восприятие коллекции.</p>
         <p><strong>Принципы построения палитры:</strong> основные цвета (база), дополнительные, акцентные (1–2).</p>
-        <p>Палитра должна быть связана с концепцией и целевой аудиторией.
-        <div class="example-img">
-          <img src="module-colors.jpg" alt="Цвет и материалы">
-        </div>
-        <p class="example-caption">Пример колористической карты и материалов</p>
-</p>
+        <p>Палитра должна быть связана с концепцией и целевой аудиторией.</p>
 
         
         <div class="hero-img-wrap">
@@ -1048,9 +1023,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m6')">← Модуль 6</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/tgE5xN9UneNSzvkp8" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m8')">Модуль 8 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m6')">← Модуль 6</button>
+        <a class="btn-submit" href="https://forms.gle/tgE5xN9UneNSzvkp8" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m8')">Модуль 8 →</button>
       </div>
     </section>
 
@@ -1063,12 +1038,7 @@
         <h3>Теория</h3>
         <p>На этом этапе из отдельных моделей собирается цельная капсула.</p>
         <p><strong>Ключевые принципы:</strong> комплектность и взаимозаменяемость, баланс базовых и акцентных изделий, возможность составить несколько образов, стилистическое единство, функциональность.</p>
-        <p>Обычно капсула состоит из 6–8 моделей.
-        <div class="example-img">
-          <img src="module-capsule.jpg" alt="Капсульная коллекция">
-        </div>
-        <p class="example-caption">Пример собранной капсулы</p>
-</p>
+        <p>Обычно капсула состоит из 6–8 моделей.</p>
       </div>
 
       <div class="card">
@@ -1107,9 +1077,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m7')">← Модуль 7</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/o1Ecx8zYYcht2RD8A" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m9')">Модуль 9 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m7')">← Модуль 7</button>
+        <a class="btn-submit" href="https://forms.gle/o1Ecx8zYYcht2RD8A" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m9')">Модуль 9 →</button>
       </div>
     </section>
 
@@ -1164,9 +1134,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m8')">← Модуль 8</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/4tVVYXKZUiwXAAeG9" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('m10')">Модуль 10 →</button>
+        <button class="btn btn-secondary" onclick="showModule('m8')">← Модуль 8</button>
+        <a class="btn-submit" href="https://forms.gle/4tVVYXKZUiwXAAeG9" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('m10')">Модуль 10 →</button>
       </div>
     </section>
 
@@ -1228,9 +1198,9 @@
       </div>
 
       <div class="nav-buttons">
-<button class="btn btn-secondary" onclick="showModule('m9')">← Модуль 9</button>
-        <button class="btn btn-primary" <a class="btn-submit" href="https://forms.gle/XPXgLLyEvjs837E57" target="_blank" rel="noopener">Сдать работу</a>
-        onclick="showModule('intro')">На начало</button>
+        <button class="btn btn-secondary" onclick="showModule('m9')">← Модуль 9</button>
+        <a class="btn-submit" href="https://forms.gle/XPXgLLyEvjs837E57" target="_blank" rel="noopener">Сдать работу</a>
+        <button class="btn btn-primary" onclick="showModule('intro')">На начало</button>
       </div>
     </section>
   </main>
