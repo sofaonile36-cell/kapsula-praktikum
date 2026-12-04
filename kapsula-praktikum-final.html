@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Электронный практикум — Концепция капсульной коллекции</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --bg-2: #ebe4db;
+      --card: #fffcf8;
+      --text: #2a2622;
+      --muted: #7a736c;
+      --accent: #6e7f6a;
+      --accent-2: #8a9b86;
+      --accent-soft: #e5ede3;
+      --lavender: #b9a8bc;
+      --lavender-soft: #f2ebf2;
+      --border: #e5ddd3;
+      --shadow: 0 8px 30px rgba(42, 38, 34, 0.06);
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(244, 239, 232, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .logo span {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-left: 0.35rem;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    nav {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.15rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 85px;
+    }
+
+    nav .nav-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+      padding: 0 0.55rem;
+    }
+
+    nav ul { list-style: none; }
+    nav li { margin-bottom: 0.15rem; }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--bg-2);
+      color: var(--text);
+    }
+
+    nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav a .num {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      min-width: 1.15rem;
+      font-weight: 600;
+    }
+
+    main { min-width: 0; }
+
+    .module {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .module.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2.1rem 2.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .module-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      font-weight: 500;
+    }
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 1.7rem 0 0.75rem;
+    }
+
+    h3:first-of-type { margin-top: 0; }
+
+    p { margin-bottom: 0.95rem; }
+    ul, ol { margin: 0.45rem 0 1.1rem 1.3rem; }
+    li { margin-bottom: 0.4rem; }
+    strong { font-weight: 600; }
+
+    .decor-line {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 0.4rem 0 1.4rem;
+    }
+
+    .block {
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.35rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .block.task {
+      background: linear-gradient(135deg, #f3f7f1 0%, #eef3ec 100%);
+      border-color: #d5e2d1;
+    }
+
+    .block.checklist { background: #faf7f3; }
+
+    .block.criteria {
+      background: linear-gradient(135deg, #f7f1f6 0%, #f3ecf2 100%);
+      border-color: #e5d9e4;
+    }
+
+    .block h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+
+    .check-item input {
+      margin-top: 0.3rem;
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.6rem 0 0.2rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+      font-weight: 600;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.93rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 14px rgba(110, 127, 106, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #5d6d59;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--bg-2); }
+
+    .intro-hero {
+      background: linear-gradient(150deg, #f7f2eb 0%, #eef2ea 55%, #f3eef4 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.8rem 2.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-hero::before {
+      content: '';
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,127,106,0.11) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+    }
+
+    .intro-hero::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185,168,188,0.15) 0%, transparent 70%);
+      bottom: -60px;
+      left: 10%;
+    }
+
+    .intro-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .intro-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.55rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      max-width: 540px;
+      position: relative;
+    }
+
+    .intro-hero > p {
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      position: relative;
+      margin-bottom: 1.8rem;
+    }
+
+    .intro-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      position: relative;
+    }
+
+    .step {
+      background: rgba(255,252,248,0.85);
+      border-radius: 14px;
+      padding: 1.15rem 1.1rem;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .step p {
+      font-size: 0.86rem;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    
+    .hero-img-wrap {
+      margin: 1.6rem 0 1rem;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #f8f4ef;
+      text-align: center;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .example-img {
+      margin: 1.2rem 0 0.4rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8f4ef;
+      text-align: center;
+    }
+    .example-img img {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .example-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      font-style: italic;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .hero-img-wrap img {
+        max-width: 100%;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.8rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 920px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 1.4rem 1rem 3rem;
+        gap: 1.3rem;
+      }
+      nav { position: static; padding: 1.1rem; }
+      nav ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.15rem;
+      }
+      nav a { font-size: 0.84rem; padding: 0.5rem 0.55rem; }
+      .card { padding: 1.6rem 1.4rem; }
+      .module-title { font-size: 1.65rem; }
+      .intro-hero { padding: 2rem 1.5rem; }
+      .intro-hero h1 { font-size: 2rem; }
+      .intro-steps { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      nav ul { grid-template-columns: 1fr; }
+      .intro-steps { grid-template-columns: 1fr; }
+      .nav-buttons { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Электронный практикум <span>· Капсульная коллекция</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <nav>
+    <div class="nav-title">Модули</div>
+    <ul>
+      <li><a href="#" class="nav-link active" data-module="intro">О курсе</a></li>
+      <li><a href="#" class="nav-link" data-module="m1"><span class="num">01</span> Введение</a></li>
+      <li><a href="#" class="nav-link" data-module="m2"><span class="num">02</span> Исследование</a></li>
+      <li><a href="#" class="nav-link" data-module="m3"><span class="num">03</span> Концепция</a></li>
+      <li><a href="#" class="nav-link" data-module="m4"><span class="num">04</span> Мудборд</a></li>
+      <li><a href="#" class="nav-link" data-module="m5"><span class="num">05</span> Силуэт</a></li>
+      <li><a href="#" class="nav-link" data-module="m6"><span class="num">06</span> Форэскизы</a></li>
+      <li><a href="#" class="nav-link" data-module="m7"><span class="num">07</span> Цвет и материалы</a></li>
+      <li><a href="#" class="nav-link" data-module="m8"><span class="num">08</span> Капсула</a></li>
+      <li><a href="#" class="nav-link" data-module="m9"><span class="num">09</span> Визуализация</a></li>
+      <li><a href="#" class="nav-link" data-module="m10"><span class="num">10</span> Презентация</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="intro" class="module active">
+      <div class="intro-hero">
+        <div class="intro-label">Электронный практикум</div>
+        <h1>Концепция капсульной коллекции</h1>
+        <p>Пошаговая разработка авторской капсульной коллекции одежды с применением технологий нейронных сетей — от исследования до презентации проекта.</p>
+
+        
+        <div class="hero-img-wrap">
+          <img src="hero-fashion.jpg" alt="Пример капсульного образа">
+        </div>
+
+        <div class="swatches">
+          <div class="swatch" style="background:#6e7f6a"></div>
+          <div class="swatch" style="background:#b9a8bc"></div>
+          <div class="swatch" style="background:#d4c5b5"></div>
+          <div class="swatch" style="background:#e8dfd4"></div>
+          <div class="swatch" style="background:#f4efe8"></div>
+        </div>
+
+        <div class="intro-steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <p>Изучите теорию модуля</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <p>Выполните практическое задание</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <p>Проверьте себя по чек-листу</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <p>Переходите к следующему этапу</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p><strong>Для кого:</strong> студенты колледжа, направление дизайн / мода.</p>
+        <p><strong>Финальный результат:</strong> готовая авторская капсульная коллекция (исследование, концепция, мудборд, эскизы, материалы, визуализации и презентация).</p>
+        <p style="margin-bottom:0">Рекомендуется проходить модули последовательно.</p>
+      </div>
+
+      <div class="nav-buttons">
+        <span></span>
+        <button class="btn btn-primary" onclick="showModule('m1')">Начать практикум →</button>
+      </div>
+    </section>
+
+    <section id="m1" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 1. Введение</div>
+        <div class="module-subtitle">Проектирование капсульной коллекции</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p><strong>Капсульная коллекция</strong> — небольшая группа изделий (обычно 6–12), объединённых единой идеей, стилем, цветовой палитрой и назначением. Все вещи легко сочетаются между собой и создают несколько законченных образов.</p>
+
+        <p><strong>Основные признаки:</strong></p>
+        <ul>
+          <li>ограниченное количество моделей;</li>
+          <li>стилистическое и цветовое единство;</li>
+          <li>высокая взаимозаменяемость изделий;</li>
+          <li>чёткая целевая аудитория;</li>
+          <li>продуманная вариативность комплектов.</li>
+        </ul>
+
+        <p><strong>Отличие от ассортиментной коллекции:</strong> ассортиментная — широкая линейка для продажи. Капсула — концептуально цельный мини-проект, где важна идея и гармония.</p>
+
+        <p><strong>Этапы проектирования:</strong> выбор направления → исследование → концепция → мудборд → поиск формы → цвет и материалы → формирование капсулы → визуализация → презентация.</p>
+
+        <p><strong>Роль нейросетей:</strong> ИИ помогает генерировать идеи, изображения и варианты решений. Финальный отбор и авторская доработка всегда остаются за дизайнером.</p>
+
+        <p><strong>Этичные правила:</strong> указывайте использование ИИ, критически оценивайте результаты, не выдавайте сгенерированное без доработки за полностью авторское.</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Определите направление будущей капсульной коллекции и сформулируйте её предварительную идею.</p>
+          <ol>
+            <li>Выберите общее направление (городской минимализм, спортивный шик, ретро-футуризм, экологичная повседневность и т.д.).</li>
+            <li>Кратко опишите основную идею (2–4 предложения).</li>
+            <li>Укажите целевую аудиторию (возраст, образ жизни, ситуации использования).</li>
+            <li>Напишите 5–7 ключевых слов, передающих характер коллекции.</li>
+          </ol>
+          <p><strong>Результат:</strong> тема коллекции + краткое описание проекта.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Направление коллекции сформулировано чётко</div>
+          <div class="check-item"><input type="checkbox"> Есть краткое описание основной идеи</div>
+          <div class="check-item"><input type="checkbox"> Указана целевая аудитория</div>
+          <div class="check-item"><input type="checkbox"> Приведены ключевые слова</div>
+          <div class="check-item"><input type="checkbox"> Текст занимает не более половины страницы</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Чёткость и оригинальность идеи</td><td>0–3</td></tr>
+            <tr><td>Понятность целевой аудитории</td><td>0–2</td></tr>
+            <tr><td>Качество ключевых слов</td><td>0–2</td></tr>
+            <tr><td>Логичность и грамотность</td><td>0–3</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('intro')">← О курсе</button>
+        <button class="btn btn-primary" onclick="showModule('m2')">Модуль 2 →</button>
+      </div>
+    </section>
+
+    <section id="m2" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 2. Исследование темы и трендов</div>
+        <div class="module-subtitle">Основа сильной коллекции</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Качественное исследование помогает понять, для кого вы проектируете и какие смыслы будут актуальны.</p>
+        <p><strong>Что исследуем:</strong></p>
+        <ul>
+          <li>Источник вдохновения (искусство, архитектура, природа, субкультура, исторический период);</li>
+          <li>Целевую аудиторию (возраст, стиль жизни, ценности, ситуации ношения);</li>
+          <li>Модные и социокультурные тенденции;</li>
+          <li>Цветовые и фактурные предпочтения.</li>
+        </ul>
+        <p><strong>Работа с нейросетями:</strong> используйте ИИ для быстрого сбора идей и генерации ассоциаций. Обязательно проверяйте достоверность информации.</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Проведите исследование темы и оформите карту ключевых идей.</p>
+          <ol>
+            <li>Выберите и опишите источник вдохновения.</li>
+            <li>Составьте портрет целевой аудитории (3–5 пунктов).</li>
+            <li>Найдите 3–4 актуальных тренда.</li>
+            <li>Соберите 5–7 ключевых ассоциаций.</li>
+            <li>Укажите источники информации.</li>
+          </ol>
+          <p><strong>Результат:</strong> аналитический лист.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Источник вдохновения описан</div>
+          <div class="check-item"><input type="checkbox"> Есть портрет целевой аудитории</div>
+          <div class="check-item"><input type="checkbox"> Указаны актуальные тренды</div>
+          <div class="check-item"><input type="checkbox"> Собраны ключевые ассоциации</div>
+          <div class="check-item"><input type="checkbox"> Указаны источники</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Глубина и логичность исследования</td><td>0–3</td></tr>
+            <tr><td>Понятность целевой аудитории</td><td>0–2</td></tr>
+            <tr><td>Актуальность трендов</td><td>0–2</td></tr>
+            <tr><td>Оформление и структура</td><td>0–3</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m1')">← Модуль 1</button>
+        <button class="btn btn-primary" onclick="showModule('m3')">Модуль 3 →</button>
+      </div>
+    </section>
+
+    <section id="m3" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 3. Формирование концепции</div>
+        <div class="module-subtitle">Главная идея коллекции</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Концепция — это главная идея коллекции, выраженная через художественный образ, настроение и смысловые акценты.</p>
+        <p><strong>Что входит в концепцию:</strong></p>
+        <ul>
+          <li>основная идея и художественный образ;</li>
+          <li>смысловые ассоциации и ключевые слова;</li>
+          <li>цели и задачи проекта;</li>
+          <li>текстовое описание.</li>
+        </ul>
+        <p>Хорошая концепция отвечает на вопросы: о чём эта коллекция? какое чувство она должна вызывать? чем она отличается?</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Составьте концептуальное описание коллекции.</p>
+          <ol>
+            <li>Сформулируйте основную идею и художественный образ (4–7 предложений).</li>
+            <li>Составьте список из 8–12 ключевых слов и ассоциаций.</li>
+            <li>Напишите цели и задачи проекта (3–5 пунктов).</li>
+            <li>Проверьте связь с исследованием из Модуля 2.</li>
+          </ol>
+          <p><strong>Результат:</strong> концепция + ключевые слова + ассоциативный ряд.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Есть чёткая основная идея</div>
+          <div class="check-item"><input type="checkbox"> Описан художественный образ</div>
+          <div class="check-item"><input type="checkbox"> Собраны ключевые слова и ассоциации</div>
+          <div class="check-item"><input type="checkbox"> Сформулированы цели и задачи</div>
+          <div class="check-item"><input type="checkbox"> Текст связан с исследованием</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Ясность и сила идеи</td><td>0–3</td></tr>
+            <tr><td>Образность описания</td><td>0–2</td></tr>
+            <tr><td>Качество ключевых слов</td><td>0–2</td></tr>
+            <tr><td>Связь с исследованием</td><td>0–3</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m2')">← Модуль 2</button>
+        <button class="btn btn-primary" onclick="showModule('m4')">Модуль 4 →</button>
+      </div>
+    </section>
+
+    <section id="m4" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 4. Визуальный язык и мудборд</div>
+        <div class="module-subtitle">Атмосфера и характер коллекции</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Мудборд — визуальная карта настроения и стиля коллекции. Он фиксирует атмосферу, цвет, фактуры, пропорции и характер образов.</p>
+        <p><strong>Правила хорошего мудборда:</strong></p>
+        <ul>
+          <li>отбирайте только изображения, которые работают на концепцию;</li>
+          <li>соблюдайте визуальную иерархию и композицию;</li>
+          <li>сочетайте фото, текстуры, цветовые пятна и детали;</li>
+          <li>избегайте случайных и противоречивых картинок.</li>
+        </ul>
+        <p>Нейросети помогают генерировать изображения по промптам. Важно уметь составлять точные запросы.
+        <div class="example-img">
+          <img src="moodboard.jpg" alt="Пример мудборда">
+        </div>
+        <p class="example-caption">Пример визуального языка и мудборда</p>
+</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Разработайте мудборд будущей коллекции.</p>
+          <ol>
+            <li>Соберите 12–20 изображений (референсы + генерации).</li>
+            <li>Выстройте композицию.</li>
+            <li>Проверьте, передаёт ли мудборд атмосферу и стилистику проекта.</li>
+            <li>Кратко подпишите ключевые изображения.</li>
+          </ol>
+          <p><strong>Результат:</strong> итоговый мудборд.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Есть 12–20 изображений</div>
+          <div class="check-item"><input type="checkbox"> Композиция выглядит цельно</div>
+          <div class="check-item"><input type="checkbox"> Передаётся нужная атмосфера</div>
+          <div class="check-item"><input type="checkbox"> Есть связь с концепцией</div>
+          <div class="check-item"><input type="checkbox"> Качество изображений достаточное</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Соответствие концепции</td><td>0–3</td></tr>
+            <tr><td>Визуальная целостность</td><td>0–3</td></tr>
+            <tr><td>Качество и отбор изображений</td><td>0–2</td></tr>
+            <tr><td>Атмосферность</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m3')">← Модуль 3</button>
+        <button class="btn btn-primary" onclick="showModule('m5')">Модуль 5 →</button>
+      </div>
+    </section>
+
+    <section id="m5" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 5. Поиск формы и силуэта</div>
+        <div class="module-subtitle">Первое визуальное впечатление</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Силуэт — первое, что считывается в одежде. Он должен поддерживать концепцию и создавать нужное впечатление.
+        <div class="example-img">
+          <img src="silhouettes.jpg" alt="Пример силуэтных поисков">
+        </div>
+        <p class="example-caption">Пример силуэтных поисков для капсульной коллекции</p>
+</p>
+        <p><strong>Основные типы силуэтов:</strong> прямой, приталенный, трапеция, овальный, «песочные часы», объёмный, асимметричный.</p>
+        <p><strong>Методы работы:</strong> трансформация источника вдохновения, работа с пропорциями, вариативный поиск, генерация с помощью ИИ + авторский отбор.</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Создайте серию силуэтных поисков и выберите наиболее выразительные решения.</p>
+          <ol>
+            <li>Сделайте не менее 8–12 силуэтных вариантов.</li>
+            <li>Отберите 4–6 наиболее удачных.</li>
+            <li>Кратко поясните, почему именно эти силуэты работают на концепцию.</li>
+          </ol>
+          <p><strong>Результат:</strong> силуэтная карта коллекции.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Сделано достаточное количество вариантов</div>
+          <div class="check-item"><input type="checkbox"> Есть отбор лучших решений</div>
+          <div class="check-item"><input type="checkbox"> Силуэты связаны с концепцией</div>
+          <div class="check-item"><input type="checkbox"> Понятна логика выбора</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Количество и разнообразие поисков</td><td>0–3</td></tr>
+            <tr><td>Выразительность силуэтов</td><td>0–3</td></tr>
+            <tr><td>Связь с концепцией</td><td>0–2</td></tr>
+            <tr><td>Качество отбора</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m4')">← Модуль 4</button>
+        <button class="btn btn-primary" onclick="showModule('m6')">Модуль 6 →</button>
+      </div>
+    </section>
+
+    <section id="m6" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 6. Форэскизирование</div>
+        <div class="module-subtitle">Разработка моделей</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Форэскиз — быстрый эскиз, который фиксирует идею модели. На этом этапе важно количество и вариативность.</p>
+        <p><strong>Задачи этапа:</strong> найти много интересных решений в единой стилистике, проверить силуэты на моделях, отобрать модели для капсулы.</p>
+        <p>Нейросети полезны для генерации альтернатив, но каждый вариант нужно критически оценить и доработать вручную.</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Разработайте не менее 10–15 форэскизов.</p>
+          <ol>
+            <li>Сделайте серию быстрых эскизов / генераций в единой стилистике.</li>
+            <li>Отберите модели, которые лучше всего раскрывают концепцию.</li>
+            <li>Кратко прокомментируйте выбор (базовые / акцентные).</li>
+          </ol>
+          <p><strong>Результат:</strong> серия эскизных решений и отобранные модели.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Сделано 10–15 форэскизов</div>
+          <div class="check-item"><input type="checkbox"> Есть единая стилистика</div>
+          <div class="check-item"><input type="checkbox"> Проведён отбор моделей</div>
+          <div class="check-item"><input type="checkbox"> Понятно, какие модели базовые, а какие акцентные</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Количество и вариативность</td><td>0–3</td></tr>
+            <tr><td>Стилистическое единство</td><td>0–3</td></tr>
+            <tr><td>Качество отбора</td><td>0–2</td></tr>
+            <tr><td>Связь с предыдущими этапами</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m5')">← Модуль 5</button>
+        <button class="btn btn-primary" onclick="showModule('m7')">Модуль 7 →</button>
+      </div>
+    </section>
+
+    <section id="m7" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 7. Цвет и материалы</div>
+        <div class="module-subtitle">Палитра и фактуры</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Цвет и материалы напрямую влияют на восприятие коллекции.</p>
+        <p><strong>Принципы построения палитры:</strong> основные цвета (база), дополнительные, акцентные (1–2).</p>
+        <p>Палитра должна быть связана с концепцией и целевой аудиторией.</p>
+
+        
+        <div class="hero-img-wrap">
+          <img src="hero-fashion.jpg" alt="Пример капсульного образа">
+        </div>
+
+        <div class="swatches">
+          <div class="swatch" style="background:#6e7f6a"></div>
+          <div class="swatch" style="background:#b9a8bc"></div>
+          <div class="swatch" style="background:#c4b5a5"></div>
+          <div class="swatch" style="background:#d8cfc4"></div>
+          <div class="swatch" style="background:#eae3da"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Разработайте колористическую карту и карту материалов.</p>
+          <ol>
+            <li>Составьте палитру (основные, дополнительные, акцентные цвета).</li>
+            <li>Подберите ткани, фактуры и отделочные материалы.</li>
+            <li>Проверьте сочетаемость в рамках капсулы.</li>
+          </ol>
+          <p><strong>Результат:</strong> утверждённая палитра + набор тканей и фактур.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Есть основные, дополнительные и акцентные цвета</div>
+          <div class="check-item"><input type="checkbox"> Палитра связана с концепцией</div>
+          <div class="check-item"><input type="checkbox"> Подобраны ткани и фактуры</div>
+          <div class="check-item"><input type="checkbox"> Проверена сочетаемость</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Гармоничность палитры</td><td>0–3</td></tr>
+            <tr><td>Связь с концепцией и аудиторией</td><td>0–3</td></tr>
+            <tr><td>Подбор материалов</td><td>0–2</td></tr>
+            <tr><td>Практичность решений</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m6')">← Модуль 6</button>
+        <button class="btn btn-primary" onclick="showModule('m8')">Модуль 8 →</button>
+      </div>
+    </section>
+
+    <section id="m8" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 8. Формирование капсулы</div>
+        <div class="module-subtitle">Сборка коллекции</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>На этом этапе из отдельных моделей собирается цельная капсула.</p>
+        <p><strong>Ключевые принципы:</strong> комплектность и взаимозаменяемость, баланс базовых и акцентных изделий, возможность составить несколько образов, стилистическое единство, функциональность.</p>
+        <p>Обычно капсула состоит из 6–8 моделей.</p>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Сформируйте капсулу из 6–8 моделей и составьте из них комплекты.</p>
+          <ol>
+            <li>Определите окончательный состав капсулы.</li>
+            <li>Разделите модели на базовые и акцентные.</li>
+            <li>Составьте минимум 5–6 вариантов комплектов.</li>
+            <li>Проверьте стилистическое единство и вариативность.</li>
+          </ol>
+          <p><strong>Результат:</strong> схема капсульной коллекции с вариантами сочетаний.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> В капсуле 6–8 моделей</div>
+          <div class="check-item"><input type="checkbox"> Есть базовые и акцентные вещи</div>
+          <div class="check-item"><input type="checkbox"> Составлено несколько комплектов</div>
+          <div class="check-item"><input type="checkbox"> Соблюдено стилистическое единство</div>
+          <div class="check-item"><input type="checkbox"> Коллекция выглядит вариативной</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Комплектность и взаимозаменяемость</td><td>0–3</td></tr>
+            <tr><td>Баланс базовых и акцентных моделей</td><td>0–2</td></tr>
+            <tr><td>Стилистическое единство</td><td>0–3</td></tr>
+            <tr><td>Вариативность образов</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m7')">← Модуль 7</button>
+        <button class="btn btn-primary" onclick="showModule('m9')">Модуль 9 →</button>
+      </div>
+    </section>
+
+    <section id="m9" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 9. Визуализация коллекции</div>
+        <div class="module-subtitle">Финальные изображения</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Визуализация показывает, как модели будут выглядеть в финальном виде.</p>
+        <p><strong>Важные правила при работе с ИИ:</strong></p>
+        <ul>
+          <li>составляйте точные промпты (силуэт, цвет, материал, ракурс, стиль);</li>
+          <li>сохраняйте конструкцию, цвет и фактуру;</li>
+          <li>дорабатывайте изображения при необходимости;</li>
+          <li>обозначайте участие нейросети.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Создайте визуализации основных образов коллекции.</p>
+          <ol>
+            <li>Подготовьте чистовые изображения 6–8 моделей.</li>
+            <li>Соблюдайте единство стиля, пропорций и подачи.</li>
+            <li>При использовании ИИ укажите это.</li>
+          </ol>
+          <p><strong>Результат:</strong> серия чистовых изображений в едином стиле.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Есть визуализации основных моделей</div>
+          <div class="check-item"><input type="checkbox"> Соблюдено стилистическое единство</div>
+          <div class="check-item"><input type="checkbox"> Цвет и материалы узнаваемы</div>
+          <div class="check-item"><input type="checkbox"> Качество достаточное для презентации</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Качество и выразительность</td><td>0–3</td></tr>
+            <tr><td>Единство стиля подачи</td><td>0–3</td></tr>
+            <tr><td>Соответствие эскизам и концепции</td><td>0–2</td></tr>
+            <tr><td>Аккуратность исполнения</td><td>0–2</td></tr>
+            <tr><td>Итого</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m8')">← Модуль 8</button>
+        <button class="btn btn-primary" onclick="showModule('m10')">Модуль 10 →</button>
+      </div>
+    </section>
+
+    <section id="m10" class="module">
+      <div class="card">
+        <div class="module-title">Модуль 10. Презентация проекта</div>
+        <div class="module-subtitle">Итоговая работа</div>
+        <div class="decor-line"></div>
+
+        <h3>Теория</h3>
+        <p>Итоговая презентация должна логично и красиво рассказывать историю вашей коллекции.</p>
+        <p><strong>Рекомендуемая структура:</strong></p>
+        <ol>
+          <li>Название и краткая концепция</li>
+          <li>Исследование и мудборд</li>
+          <li>Цветовая палитра и материалы</li>
+          <li>Силуэты и форэскизы</li>
+          <li>Финальные модели / визуализации</li>
+          <li>Схема капсулы и комплекты</li>
+          <li>Краткий пояснительный текст</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="block task">
+          <h3>Практическое задание</h3>
+          <p>Соберите итоговую презентацию капсульной коллекции.</p>
+          <ol>
+            <li>Скомпонуйте все материалы предыдущих модулей.</li>
+            <li>Напишите короткий пояснительный текст.</li>
+            <li>Проверьте визуальное единство.</li>
+            <li>Подготовьтесь к защите (2–3 минуты).</li>
+          </ol>
+          <p><strong>Результат:</strong> завершённый проект.</p>
+        </div>
+
+        <div class="block checklist">
+          <h3>Чек-лист самопроверки</h3>
+          <div class="check-item"><input type="checkbox"> Есть все основные разделы</div>
+          <div class="check-item"><input type="checkbox"> Материалы логично выстроены</div>
+          <div class="check-item"><input type="checkbox"> Соблюдено визуальное единство</div>
+          <div class="check-item"><input type="checkbox"> Есть пояснительный текст</div>
+          <div class="check-item"><input type="checkbox"> Проект готов к защите</div>
+        </div>
+
+        <div class="block criteria">
+          <h3>Критерии оценки итогового проекта</h3>
+          <table>
+            <tr><th>Критерий</th><th>Баллы</th></tr>
+            <tr><td>Целостность концепции</td><td>0–5</td></tr>
+            <tr><td>Качество исследования и мудборда</td><td>0–4</td></tr>
+            <tr><td>Силуэты, эскизы и визуализации</td><td>0–5</td></tr>
+            <tr><td>Работа с цветом и материалами</td><td>0–3</td></tr>
+            <tr><td>Комплектность капсулы</td><td>0–4</td></tr>
+            <tr><td>Оформление презентации</td><td>0–4</td></tr>
+            <tr><td>Итого</td><td>25</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showModule('m9')">← Модуль 9</button>
+        <button class="btn btn-primary" onclick="showModule('intro')">На начало</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Электронный практикум · Концепция капсульной коллекции · Для студентов колледжа
+</footer>
+
+<script>
+  function showModule(id) {
+    document.querySelectorAll('.module').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.module === id) link.classList.add('active');
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showModule(link.dataset.module);
+    });
+  });
+</script>
+
+</body>
+</html>
